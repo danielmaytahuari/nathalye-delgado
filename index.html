@@ -174,7 +174,7 @@ a.c-item:hover{border-color:var(--rose);transform:translateX(4px)}
 .final-cta h2{color:#fff;margin-bottom:10px}
 .final-cta p{color:rgba(255,255,255,.85);margin-bottom:26px}
 footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot{display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:center;text-align:center}
 .foot b{font-family:var(--serif);font-size:1.2rem;color:#fff;font-weight:600}
 
 /* Flotante */
@@ -275,10 +275,9 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
   <div class="container hero-grid">
     <div>
       <span class="tag"><i></i>Centro de Belleza &amp; Salud • Consultorio y Atención a Domicilio</span>
-      <h1>Tu salud y tranquilidad <em>siempre en las mejores manos</em></h1>
-      <p class="lead">Atención personalizada por la Lic. Nathalye Delgado (Enfermería &amp; Cosmiatría). Unimos tratamientos estéticos y cuidados clínicos con empatía y bioseguridad.</p>
+      <h1>Belleza <em>&amp; Salud</em></h1>
+      <p class="lead">Atención personalizada. Unimos tratamientos estéticos y cuidados clínicos con empatía y bioseguridad.</p>
       <div class="hero-actions">
-        <a class="btn btn-wa" data-wa="Hola Nurse Delgado, quisiera información y agendar una cita." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escríbenos al +51 902 104 448</a>
         <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
       </div>
       <div class="trust-row">
@@ -357,7 +356,6 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
       <h2>Lic. Nathalye Delgado</h2>
       <p>Soy Licenciada en Enfermería y Cosmiatra. Combino dos mundos que se complementan: el cuidado clínico, con rigor y seguridad, y la estética, con sensibilidad y cuidado por el detalle.</p>
       <p>Mi compromiso es brindarte una atención personalizada, segura y con mucha calidad humana y empatía, cumpliendo estrictos protocolos clínicos y de bioseguridad en cada procedimiento.</p>
-      <div class="sign">Nathalye Delgado<small>Enfermería &amp; Cosmiatría</small></div>
       <div class="pillars">
         <div class="pillar"><svg><use href="#i-badge"/></svg><h4>Respaldo profesional</h4><p>Licenciada en Enfermería y Cosmiatra, con doble enfoque.</p></div>
         <div class="pillar"><svg><use href="#i-shield"/></svg><h4>Bioseguridad</h4><p>Protocolos clínicos estrictos en cada atención.</p></div>
@@ -373,7 +371,6 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
     <div class="section-head reveal">
       <span class="eyebrow">Contacto</span>
       <h2>Agenda tu cita hoy</h2>
-      <p class="lead">Escríbenos por WhatsApp y te respondemos lo antes posible.</p>
     </div>
     <div class="contact-grid">
       <div class="contact-list reveal">
@@ -381,17 +378,13 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
           <span class="ic"><svg><use href="#i-wa"/></svg></span>
           <span><small>WhatsApp principal</small><b>+51 902 104 448</b></span>
         </a>
-        <a class="c-item" href="tel:+51987388817">
-          <span class="ic"><svg><use href="#i-phone"/></svg></span>
-          <span><small>Teléfono alternativo</small><b>987 388 817</b></span>
-        </a>
         <a class="c-item" href="mailto:nursedelgado05@gmail.com">
           <span class="ic"><svg><use href="#i-mail"/></svg></span>
           <span><small>Correo electrónico</small><b>nursedelgado05@gmail.com</b></span>
         </a>
         <div class="c-item">
           <span class="ic"><svg><use href="#i-clock"/></svg></span>
-          <span class="hours"><small>Horario referencial</small><b>Lunes a Sábado</b><span class="closed">Domingos cerrado</span></span>
+          <span class="hours"><small>Horario referencial</small><b>Lunes a Sábado, previa cita</b><span class="closed">Domingo cerrado</span></span>
         </div>
         <div class="socials">
           <a class="social" href="https://www.tiktok.com/@.nursedelgado" target="_blank" rel="noopener"><svg><use href="#i-tiktok"/></svg>TikTok</a>
@@ -416,7 +409,7 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
   <div class="container reveal">
     <h2>Tu bienestar empieza con un mensaje</h2>
     <p>Cuéntanos qué necesitas y te orientamos con calidez y profesionalismo.</p>
-    <a class="btn btn-wa" data-wa="Hola Nurse Delgado, quisiera agendar una cita." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Agendar por WhatsApp</a>
+    <a class="btn btn-wa" data-wa="Hola Nurse Delgado, quisiera agendar una cita." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Tengo una consulta</a>
   </div>
 </section>
 </main>
@@ -424,7 +417,6 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
 <footer>
   <div class="container foot">
     <div><b>Nurse Delgado</b> · Salud y Belleza</div>
-    <div>Lic. Nathalye Delgado · Enfermería &amp; Cosmiatría</div>
     <div>© <span id="year"></span> Todos los derechos reservados</div>
   </div>
 </footer>
@@ -472,7 +464,6 @@ function renderCards(key){
       <span class="dot"><svg><use href="#i-${s.i}"/></svg></span>
       <h4>${s.t}</h4>
       <p>${s.d}</p>
-      <a class="ask" target="_blank" rel="noopener" href="${waURL("Hola Nurse Delgado, quisiera consultar por: "+s.t+".")}"><svg><use href="#i-wa"/></svg>Consultar</a>
     </article>`).join("");
 }
 renderCards("estetica"); renderCards("enfermeria");
