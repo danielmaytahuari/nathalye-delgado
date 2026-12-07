@@ -182,6 +182,26 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
 .float-wa svg{width:26px;height:26px}
 @keyframes pulse{0%,100%{box-shadow:0 14px 30px -10px rgba(31,175,90,.8),0 0 0 0 rgba(31,175,90,.35)}50%{box-shadow:0 14px 30px -10px rgba(31,175,90,.8),0 0 0 14px rgba(31,175,90,0)}}
 
+/* Carrusel */
+.carousel{position:relative;margin-bottom:26px}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:var(--radius);box-shadow:var(--shadow);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/7;margin:0;overflow:hidden;background:linear-gradient(145deg,var(--rose-soft),var(--gold-soft))}
+.enf .slide{background:linear-gradient(145deg,var(--sage-soft),var(--gold-soft))}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);opacity:.5}
+.slide .ph svg{width:64px;height:64px}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:54px 26px 40px;background:linear-gradient(transparent,rgba(36,28,31,.72));color:#fff;font-family:var(--serif);font-size:clamp(1.25rem,3vw,1.75rem);font-weight:600;line-height:1.2}
+.car-btn{position:absolute;top:50%;transform:translateY(-60%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.93);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);transition:.2s;z-index:2}
+.car-btn:hover{background:#fff;transform:translateY(-60%) scale(1.07)}
+.car-btn svg{width:22px;height:22px}
+.car-btn.prev{left:14px}
+.car-btn.next{right:14px}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.car-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:var(--line);transition:.25s}
+.car-dots button[aria-current="true"]{width:26px;background:var(--rose)}
+.enf .car-dots button[aria-current="true"]{background:var(--sage)}
+
 /* Reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -204,7 +224,11 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
   .hero-actions .btn{width:100%}
   .float-wa span{display:none}
   .float-wa{padding:14px}
-  .block-photo{aspect-ratio:16/9}
+  .slide{aspect-ratio:4/3}
+  .slide figcaption{padding:48px 18px 34px}
+  .car-btn{width:38px;height:38px}
+  .car-btn.prev{left:8px}
+  .car-btn.next{right:8px}
 }
 </style>
 </head>
@@ -227,6 +251,8 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
     <symbol id="i-info" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5h.01"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
     <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.5 7.5 0 0 0 4.4 1.4V6.7a4.3 4.3 0 0 1-4.4-4.7z"/></symbol>
@@ -318,10 +344,7 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
         <div class="icon"><svg><use href="#i-sparkle"/></svg></div>
         <div><h3>Estética &amp; Cosmiatría</h3><p>Tratamientos faciales y corporales con enfoque profesional.</p></div>
       </div>
-      <div class="photo block-photo" data-photo>
-        <img src="fotos/estetica.jpg" alt="Tratamientos de estética y cosmiatría" loading="lazy">
-        <div class="ph-fallback"><svg><use href="#i-image"/></svg></div>
-      </div>
+      <div class="carousel" id="car-estetica" role="region" aria-roledescription="carrusel" aria-label="Tratamientos de estética"></div>
       <div class="cards" id="cards-estetica"></div>
     </div>
 
@@ -330,10 +353,7 @@ footer{background:#241C1F;color:#CFC4C6;padding:36px 0;font-size:.86rem}
         <div class="icon"><svg><use href="#i-steth"/></svg></div>
         <div><h3>Enfermería Profesional &amp; a Domicilio</h3><p>Cuidados clínicos seguros, en consultorio o en la comodidad de tu hogar.</p></div>
       </div>
-      <div class="photo block-photo" data-photo>
-        <img src="fotos/enfermeria.jpg" alt="Servicios de enfermería profesional a domicilio" loading="lazy">
-        <div class="ph-fallback"><svg><use href="#i-image"/></svg></div>
-      </div>
+      <div class="carousel" id="car-enfermeria" role="region" aria-roledescription="carrusel" aria-label="Servicios de enfermería"></div>
       <div class="cards" id="cards-enfermeria"></div>
     </div>
 
@@ -467,6 +487,39 @@ function renderCards(key){
     </article>`).join("");
 }
 renderCards("estetica"); renderCards("enfermeria");
+
+/* ====== Carruseles (fotos en fotos/servicios/) ====== */
+const IMGS = {
+  estetica: ["facial.jpg","reductores.jpg","tonificante.jpg","manicura.jpg"],
+  enfermeria: ["medicamentos.jpg","curaciones.jpg","puntos.jpg","canalizacion.jpg","muestras.jpg","nebulizaciones.jpg","posoperatorio.jpg","domicilio.jpg"]
+};
+function buildCarousel(key){
+  const root = document.getElementById("car-"+key), items = SERVICES[key], n = items.length;
+  root.innerHTML = `
+    <div class="car-track" tabindex="0" aria-label="Desliza para ver más tratamientos">
+      ${items.map((s,i) => `<figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de ${n}">
+        <span class="ph"><svg><use href="#i-image"/></svg></span>
+        <img src="fotos/servicios/${IMGS[key][i]}" alt="${s.t}" loading="lazy">
+        <figcaption>${s.t}</figcaption></figure>`).join("")}
+    </div>
+    <button class="car-btn prev" aria-label="Anterior"><svg><use href="#i-chev-l"/></svg></button>
+    <button class="car-btn next" aria-label="Siguiente"><svg><use href="#i-chev-r"/></svg></button>
+    <div class="car-dots">${items.map((_,i) => `<button aria-label="Ir a la diapositiva ${i+1}"></button>`).join("")}</div>`;
+  root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => img.remove()));
+  const track = root.querySelector(".car-track"), dots = [...root.querySelectorAll(".car-dots button")];
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({left: i * track.clientWidth, behavior: "smooth"});
+  const upd = () => { const c = idx(); dots.forEach((d,k) => d.setAttribute("aria-current", k === c)); };
+  track.addEventListener("scroll", upd, {passive:true}); upd();
+  root.querySelector(".prev").addEventListener("click", () => go((idx()-1+n)%n));
+  root.querySelector(".next").addEventListener("click", () => go((idx()+1)%n));
+  dots.forEach((d,k) => d.addEventListener("click", () => go(k)));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go((idx()+1)%n); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go((idx()-1+n)%n); }
+  });
+}
+buildCarousel("estetica"); buildCarousel("enfermeria");
 
 /* ====== Filtro ====== */
 const chips = document.querySelectorAll(".chip");
